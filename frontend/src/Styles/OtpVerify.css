@@ -1,0 +1,83 @@
+.otp-container{
+  height: 100vh;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background:linear-gradient(135deg,#3a7bd5,#00d2ff);
+  font-family: "Poppins",sans-serif;
+}
+.otp-card{
+  background: #fff;
+  border-radius: 15px;
+  box-shadow: 0px 8px 20px rgba(0,0,0,0.15);
+  width:380px;
+  padding: 40px 30px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.otp-card::before{
+  content: "";
+  position: absolute;
+  top: -100px;
+  left: -100px;
+  width: 250px;
+  height: 250px;
+  border-radius: 50%;
+  background: rgna(0,174,255,0.15);
+}
+.otp-card::after{
+  content: "";
+  position: absolute;
+  bottom: -100px;
+  right: -100px;
+  width: 250px;
+  height: 250px;
+  border-radius: 50%;
+  background: rgba(0,102,255,0.15);
+}
+.otp-title{
+  font-size: 24px;
+  color: #003366;
+  margin-bottom: 25px;
+  font-weight: 600;
+  position: relative;
+  z-index: 1;
+}
+.otp-message{
+  font-size: 14px;
+  font-weight: 500;
+  margin-bottom: 15px;
+  position: relative;
+  z-index: 1;
+}
+.otp-boxes{
+  display: flex;
+  justify-content: center;
+  gap:10px;
+  margin-bottom: 15px;
+  position: relative;
+  z-index: 1;
+}
+.otp-input{
+  width: 45px;
+  height: 50px;
+  font-size: 20px;
+  text-align: center;
+  border: 2px solid #ccc;
+  border-radius: 8px;
+  outline: none;
+  transition: 0.3s;
+}
+.otp-input:focus{
+  border-color: #007bff;
+  box-shadow: 0 0 5px rgba(0,123,255,0.4);
+}
+.otp-info{
+  color: #555;
+  font-size: 13px;
+  margin-top: 5px;
+  position: relative;
+  z-index: 1;
+}

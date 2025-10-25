@@ -10,6 +10,8 @@ const Register = () => {
     password: "",
     cpassword: "",
   });
+  const [message, setMessage] = useState("");
+  const [msgcolor, setMsgcolor] = useState("");
   const navigate = useNavigate();
   const handleChange = (e) => {
     setForm({ ...form, [e.target.id]: e.target.value });
@@ -25,14 +27,20 @@ const Register = () => {
         body: JSON.stringify(form),
       });
       const data = await res.json();
-      console.log("data", data);
-      console.log("respponse", res);
-      localStorage.setItem("name", form.name);
-      localStorage.setItem("email", form.email);
-      localStorage.setItem("password", form.password);
-      navigate("/otp-verify");
+      if (res.status === 200) {
+        localStorage.setItem("name", form.name);
+        localStorage.setItem("email", form.email);
+        localStorage.setItem("password", form.password);
+        setMessage(data.message);
+        setMsgcolor("green");
+        navigate("/otp-verify");
+      } else {
+        setMessage(data.message || "Fill Correct Detail");
+        setMsgcolor("red");
+      }
     } catch (error) {
-      console.error("something went wrong");
+      setMessage("something went wrong");
+      setMsgcolor("red");
     }
   };
   return (
@@ -92,6 +100,11 @@ const Register = () => {
             Register
           </button>
         </form>
+        {message && (
+          <p className="register-message" style={{ color: msgcolor }}>
+            {message}
+          </p>
+        )}
         <p className="register-footer">
           Already have an account?<a href="/login">Login</a>
         </p>

@@ -76,7 +76,7 @@ const OtpVerify = () => {
               onChange={(e) => handleChange(e, index)}
               onKeyDown={(e) => handleKeyDown(e, index)}
               ref={(e1) => (inputRefs.current[index] = e1)}
-              className="input-otp"
+              className="otp-input"
             />
           ))}
         </div>
