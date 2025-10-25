@@ -24,7 +24,7 @@ const Loading = () => {
   useEffect(() => {
     const timer = setTimeout(() => {
       setLoading(false);
-      navigate("/login");
+      navigate("/register");
     }, 6000);
 
     return () => clearTimeout(timer);

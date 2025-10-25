@@ -1,8 +1,5 @@
 {
-  "devDependencies": {
-    "tailwindcss": "^4.1.14"
-  },
   "dependencies": {
-    "@testing-library/react": "^16.3.0"
+    "axios": "^1.12.2"
   }
 }
